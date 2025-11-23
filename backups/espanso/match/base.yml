@@ -1,0 +1,28 @@
+_python_filter: &python_filter
+  app_filter:
+    - class: "(Code|code-oss|VSCodium|gnome-terminal|gnome-terminal-server|konsole|xterm|Alacritty|kitty|terminator|Terminator)"
+      title: ".*\\.py.*"
+
+matches:
+  # Personal Information
+  - trigger: "myname"
+    replace: "Jason Verzosa Begornia"
+
+  - trigger: "myemail"
+    replace: "jasonbegornia57@gmail.com"
+
+  - trigger: ":pass"
+    replace: "ewqQWE123."
+
+  - trigger: ":date"
+    replace: "{{mydate}}"
+    vars:
+      - name: mydate
+        type: date
+        params:
+          format: "%m/%d/%Y"
+
+  - trigger: "myaddress"
+    replace: "Block 34 Lot 3 Trieste Street, Cluster 4 Brgy. Santiago Bella Vista, General Trias, 4107 Cavite"
+  
+ 

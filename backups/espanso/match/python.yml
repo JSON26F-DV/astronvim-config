@@ -1,0 +1,161 @@
+# 8 888888888o  `8.`8888.      ,8' 8888888 8888888888 8 8888        8     ,o888888o.     b.             8 
+# 8 8888    `88. `8.`8888.    ,8'        8 8888       8 8888        8  . 8888     `88.   888o.          8 
+# 8 8888     `88  `8.`8888.  ,8'         8 8888       8 8888        8 ,8 8888       `8b  Y88888o.       8 
+# 8 8888     ,88   `8.`8888.,8'          8 8888       8 8888        8 88 8888        `8b .`Y888888o.    8 
+# 8 8888.   ,88'    `8.`88888'           8 8888       8 8888        8 88 8888         88 8o. `Y888888o. 8 
+# 8 888888888P'      `8. 8888            8 8888       8 8888        8 88 8888         88 8`Y8o. `Y88888o8 
+# 8 8888              `8 8888            8 8888       8 8888888888888 88 8888        ,8P 8   `Y8o. `Y8888 
+# 8 8888               8 8888            8 8888       8 8888        8 `8 8888       ,8P  8      `Y8o. `Y8 
+# 8 8888               8 8888            8 8888       8 8888        8  ` 8888     ,88'   8         `Y8o.` 
+# 8 8888               8 8888            8 8888       8 8888        8     `8888888P'     8            `Yo 
+
+_python_filter: &python_filter
+  app_filter:
+    - class: "(Code|code-oss|VSCodium|gnome-terminal|gnome-terminal-server|konsole|xterm|Alacritty|kitty|terminator|Terminator)"
+      title: ".*\\.py.*"
+
+matches:
+    
+ ## Print Statements
+  - trigger: "p;"
+    replace: "print($|$)"
+    <<: *python_filter
+
+  - trigger: "pf;"
+    replace: 'print(f"$|$")'
+    <<: *python_filter
+
+  - trigger: "p';"
+    replace: 'print("$|$")'
+    <<: *python_filter
+
+  - trigger: "pl;"
+    replace: 'print(arr$|$[])'
+    <<: *python_filter
+
+  ## Input Statements
+  - trigger: "in;"
+    replace: 'input("$|$")'
+    <<: *python_filter
+
+  - trigger: "ins;"
+    replace: '= str(input("$|$"))'
+    <<: *python_filter
+
+  - trigger: "ini;"
+    replace: '= int(input("$|$"))'
+    <<: *python_filter
+
+  ## Import Statements
+  - trigger: "im;"
+    replace: "import "
+    <<: *python_filter
+
+  ## type casting
+  - trigger: "int;"
+    replace: "int($|$)"
+    <<: *python_filter
+    
+  - trigger: "str;"
+    replace: "str($|$)"
+    <<: *python_filter
+
+  - trigger: "float;"
+    replace: "float($|$)"
+    <<: *python_filter
+  
+  - trigger: "round;"
+    replace: "round($|$)"
+    <<: *python_filter
+
+  - trigger: "range;"
+    replace: "range($|$)"
+    <<: *python_filter
+
+  ## variable declaration
+  - trigger: "s;"
+    replace: ' = "$|$"'
+    <<: *python_filter
+
+  - trigger: "tr;"
+    replace: " = True"
+    <<: *python_filter
+
+  - trigger: "fa;"
+    replace: " = False"
+    <<: *python_filter
+
+  - trigger: "n;"
+    replace: " = None"
+    <<: *python_filter
+
+  - trigger: "br;"
+    replace: "break"
+    <<: *python_filter
+
+  - trigger: "co;"
+    replace: "continue"
+    <<: *python_filter
+
+  - trigger: "l;" #List
+    replace: ' = ["$|$"]'
+    <<: *python_filter
+
+  - trigger: "9;" #Tuple
+    replace: ' = ("$|$")'
+    <<: *python_filter
+
+  - trigger: "[;" #Set
+    replace: ' = {"$|$"}'
+    <<: *python_filter
+
+  ## list methods
+  - trigger: "app;"
+    replace: ".append($|$)"
+    <<: *python_filter
+
+  - trigger: "pop;"
+    replace: ".pop($|$)"
+    <<: *python_filter
+
+  - trigger: "rem;"
+    replace: ".remove($|$)"
+    <<: *python_filter
+    
+  - trigger: "len;"
+    replace: "len($|$)"
+    <<: *python_filter
+
+  ## if statement
+  - trigger: "i;"
+    replace: "if $|$:"
+    <<: *python_filter
+
+  - trigger: "e;"
+    replace: "else:\n"
+
+  ## while loop
+  - trigger: "w;"
+    replace: "while $|$:"
+    <<: *python_filter
+
+  ## for loop
+  - trigger: "f;"
+    replace: "for i$|$:"
+    <<: *python_filter
+
+    ##function 
+  - trigger: "d;"
+    replace: "def $|$():"
+  - trigger: "ret;"
+    replace: "return "
+
+  ## try statement
+  - trigger: "try;"
+    replace: "try:\n"
+
+  - trigger: "ex;"
+    replace: "except $|$:"
+
+  - trigger: "fin;"
+    replace: "finally:\n"
